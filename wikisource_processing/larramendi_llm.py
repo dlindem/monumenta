@@ -124,12 +124,11 @@ For the following sentence, tokenize it into words and punctuation marks. For EA
 3. "lemma": the dictionary headword (Standard Basque). Verbs → participle/root; auxiliaries → ukan/izan/edun; nouns/adjectives → absolutive singular; proper names → standard form. Latin quotation tokens → Latin dictionary form.
 4. "ud_tag": one of ADJ, ADP, ADV, AUX, CCONJ, DET, INTJ, NOUN, NUM, PART, PRON, PROPN, PUNCT, SCONJ, SYM, VERB, X.
 5. "reasoning": a short summary (max 15 words) explaining the decisions for columns 2–4.
-6. "run_id": a running integer number for the annotation group. Start at 1 for the first token and increment by 1 for each new source token. If a single source token is split into multiple standard tokens, repeat the SAME run_id in all resulting rows. If two or more source tokens are merged into one standard token, use the SAME run_id for the merged row and set "source_mapping" to the original tokens joined by a space.
-7. "source_mapping": the original source token(s) that map to this standardized token. For a normal one-to-one token, this equals "source_token". For a split token, each resulting row repeats the same original token. For a merged token, list the original tokens separated by a space (e.g. "honez gero").
+6. "run_id": a running integer number for the annotation group. Start at 1 for the first token and increment by 1 for each new source token. 
+7. "source_mapping": the original run_id of the source token(s) that map to this standardized token. For a normal one-to-one token, this equals "run_id". For a split token, each resulting row repeats the same original "run_id". For a merged token, list the "run_id" of the merged source tokens, separated by comma.
 
 Rules:
 - Include punctuation marks as separate tokens with ud_tag PUNCT.
-- Do NOT include footnote contents; footnotes have been removed. Footnote markers in the text are part of the sentence and should be tokenized as they appear.
 - Latin quotations: lemmatize to Latin dictionary forms and tag by Latin function; keep the source token as-is.
 - Split/merge examples: "eztakit" → standard "ez dakit" gives two rows with the same run_id and source_mapping "eztakit"; "honez gero" → standard "honezkero" gives one row with run_id covering both source tokens and source_mapping "honez gero".
 - Return ONLY a valid JSON array. No markdown, no commentary.
