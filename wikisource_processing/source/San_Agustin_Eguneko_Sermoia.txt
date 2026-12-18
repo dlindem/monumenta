@@ -1,5 +1,3 @@
-{{goiburua|izenburua=San Agustin Eguneko Sermoia|egilea=[[Author:Manuel Larramendi|Manuel Larramendi]]|}}
-
 = San Agustin eguneko sermoia =
 
 <span lang="la">{{aingura|1}}''Vos estis lux mundi''. </span> (Math. c. 5)

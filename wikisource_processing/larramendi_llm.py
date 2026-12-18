@@ -9,7 +9,7 @@ from regolo import RegoloClient
 import config_private  # config_private.regolo_key must exist
 
 # ---------- Configuration ----------
-INPUT_FILE = Path("source/San_Agustin_Eguneko_Sermoia.txt")
+INPUT_FILE = Path("source/Azkoitiko_Sermoia.txt")
 OUTPUT_CSV = Path("output/token_annotations.csv")
 MODEL = "deepseek-v4.1-flash"
 API_KEY = config_private.regolo_key
@@ -270,7 +270,7 @@ def main():
             print(f"Segment {idx}: punctuation-only, appended {len(rows)} rows")
             continue
 
-        print(f"Processing segment {idx}/{len(sentences)}: {sentence[:80]}...")
+        print(f"Processing segment {idx}/{len(sentences)}: {sentence}...")
         try:
             rows = call_regolo(sentence, client)
             run_id_cursor = append_rows(OUTPUT_CSV, idx, rows, run_id_cursor)
