@@ -145,7 +145,7 @@ def call_regolo(sentence: str, client: RegoloClient) -> list[dict]:
     prompt = build_prompt(sentence)
     last_error = None
     for attempt in range(MAX_RETRIES):
-        max_tokens = 2**(13+attempt)
+        max_tokens = 2**(12+attempt)
         print(f"Calling regolo DeepSeekv4 with {max_tokens} max tokens.")
         try:
             response = client.run_chat(user_prompt=prompt, max_tokens=max_tokens, reasoning_effort="none")
